@@ -6,15 +6,10 @@ The bottom-bar chip shows the percentage remaining in the tightest reported Code
 
 ## Install
 
-Copy `plugin.js` into the `codex-quota` folder under the Hermes Desktop plugin directory. On a default Linux install, run these commands from the repository root:
-
-```sh
-mkdir -p ~/.hermes/desktop-plugins/codex-quota
-cp plugin.js ~/.hermes/desktop-plugins/codex-quota/plugin.js
-```
+On Linux or macOS, run `./install.sh` from the checkout. It installs into `${HERMES_HOME:-$HOME/.hermes}/desktop-plugins/codex-quota/` using the desktop app’s Hermes home. No `sudo` or download is needed. To update, pull the latest commit and rerun it. An unchanged plugin is left untouched; an update saves a `plugin.js.bak.*` next to the installed file before replacing it.
 
 Hermes Desktop picks up the plugin automatically. If it doesn’t appear, run **Reload desktop plugins** from the command palette and check that the bottom status bar is visible. To disable it, turn off **Codex Quota** in Plugins, or hide just the chip from the bar’s right-click menu.
 
 ## Test
 
-Run `node --test` (Node 22.15+). No dependencies to install.
+Run `sh test/install.sh` for the installer checks and `node --test` (Node 22.15+) for the plugin tests. No dependencies to install.
